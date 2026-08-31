@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VOICEBAND</title>
+    <meta
+      name="description"
+      content="Record one voice and turn it into an AutoTune melody over browser-made backing tracks."
+    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Browser voice toy</p>
+            <h1 id="app-title">VOICEBAND</h1>
+          </div>
+          <div class="signal" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <p class="tagline">Record one voice. Pick a backing track. VOICEBAND turns it into an AutoTune melody.</p>
+
+        <div class="recorder-panel">
+          <div class="take-status">
+            <span id="takeCounter">Record 1 voice</span>
+            <strong id="mainStatus">Talk, hum, or sing one phrase.</strong>
+          </div>
+
+          <button id="recordButton" class="record-button" type="button" aria-live="polite">
+            <span class="record-dot"></span>
+            <span id="recordLabel">Record one voice</span>
+          </button>
+
+          <div class="level-wrap" aria-label="Microphone level">
+            <div class="level-track"><span id="inputLevel"></span></div>
+            <span id="levelHint">Aim for green. Loud talking is perfect.</span>
+          </div>
+
+          <div class="mini-actions">
+            <button id="demoButton" class="ghost-button" type="button">Demo voice</button>
+            <button id="resetButtonTop" class="ghost-button" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-pips" id="progressPips" aria-label="Take progress"></div>
+
+        <section class="takes single-take" aria-label="Recorded voice" id="takesList"></section>
+      </section>
+
+      <aside class="mixer" aria-label="Song controls">
+        <section class="vibe-box">
+          <p class="panel-label">Choose background</p>
+          <div class="vibe-grid" role="radiogroup" aria-label="Background style">
+            <button class="vibe-button is-active" type="button" data-vibe="pop" role="radio" aria-checked="true">
+              <span>POP</span>
+              <small>Clean drums, bass, bright chords</small>
+            </button>
+            <button class="vibe-button" type="button" data-vibe="rock" role="radio" aria-checked="false">
+              <span>ROCK</span>
+              <small>Big beat, power chords, low bass</small>
+            </button>
+            <button class="vibe-button" type="button" data-vibe="lofi" role="radio" aria-checked="false">
+              <span>LOFI</span>
+              <small>Slower drums, soft dusty chords</small>
+            </button>
+            <button class="vibe-button" type="button" data-vibe="bit" role="radio" aria-checked="false">
+              <span>8-BIT</span>
+              <small>Game synth backing</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="song-box">
+          <div class="song-head">
+            <div>
+              <p class="panel-label">Your song</p>
+              <h2 id="songTitle">Waiting for one voice</h2>
+            </div>
+            <span id="songLength" class="song-length">--s</span>
+          </div>
+
+          <button id="makeButton" class="make-button" type="button" disabled>Make autotune song</button>
+
+          <div class="transport">
+            <button id="playButton" type="button" disabled>Play</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+            <button id="remixButton" type="button" disabled>Remix</button>
+            <button id="resetButton" type="button">Reset</button>
+          </div>
+
+          <div class="timeline" aria-label="Song progress">
+            <div id="timelineFill"></div>
+          </div>
+
+          <div class="tracks" id="trackList" aria-label="Voice band tracks">
+            <div class="track"><span>AutoTune vocal</span><i></i></div>
+            <div class="track"><span>Synth drums</span><i></i></div>
+            <div class="track"><span>Synth bass</span><i></i></div>
+            <div class="track"><span>Backing chords</span><i></i></div>
+            <div class="track"><span>Hook layer</span><i></i></div>
+          </div>
+        </section>
+
+        <section class="recipe">
+          <p class="panel-label">What happens</p>
+          <ul>
+            <li>Your recording becomes the melody with hard pitch steps.</li>
+            <li>Background music is generated separately, so volume stays steadier.</li>
+            <li>POP, ROCK, LOFI, and 8-BIT use different drums, bass, and chords.</li>
+            <li>REMIX keeps your voice and makes a new melodic arrangement.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
